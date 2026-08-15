@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#65b13d"><title>الطيبات</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="toast"></div>
+<header class="top">
+  <div><div class="brand">🍏 الطيبات</div><small>صباحك صحي 👋</small></div>
+  <button class="round" onclick="notify()">🔔</button>
+</header>
+
+<main>
+<section class="page active" id="home">
+  <div class="hero"><div><h1>مدربك الذكي جاهز</h1><p>خطوة صغيرة اليوم تصنع فرقًا كبيرًا.</p></div><span>🍏</span></div>
+  <div class="stats">
+    <button class="stat" onclick="show('progress')"><b id="cal">320</b><small>🔥 سعرة تقديرية</small></button>
+    <button class="stat" onclick="addWater()"><b id="water">5 / 8</b><small>💧 أكواب ماء</small></button>
+    <button class="stat" onclick="addSteps()"><b id="steps">6,240</b><small>🚶 خطوات</small></button>
+  </div>
+  <div class="card ai"><h2>🤖 مدرب AI</h2><p>اسأل عن الوجبات أو الماء أو النشاط.</p><button class="primary" onclick="show('ai')">اسأل مدرب AI ←</button></div>
+  <div class="card"><div class="head"><h2>ملخص اليوم</h2><button class="link" onclick="show('progress')">التفاصيل</button></div>
+    <div class="row" id="mealProgress"><span>الوجبات</span><div class="bar"><i style="width:75%"></i></div><b>3 / 4</b></div>
+    <div class="row" id="waterProgress"><span>الماء</span><div class="bar"><i style="width:62.5%"></i></div><b>5 / 8</b></div>
+    <div class="row" id="stepProgress"><span>النشاط</span><div class="bar"><i style="width:68%"></i></div><b>68%</b></div>
+  </div>
+  <div class="card"><div class="head"><h2>وجبات اليوم</h2><button class="link" onclick="show('meals')">عرض الكل</button></div>
+    <div class="meal"><span>🥣</span><div><b>الفطور</b><small>وجبة صحية متوازنة</small></div><em>✓</em></div>
+    <div class="meal"><span>🍗</span><div><b>الغداء</b><small>بروتين + خضار</small></div><em>✓</em></div>
+    <div class="meal"><span>🍎</span><div><b>سناك</b><small>فاكهة طازجة</small></div><em>✓</em></div>
+  </div>
+</section>
+
+<section class="page" id="meals">
+  <div class="title"><h1>وجباتي</h1><p>اضغط على الوجبة لتسجيلها كمكتملة.</p></div>
+  <div id="mealList"></div>
+</section>
+
+<section class="page" id="activity">
+  <div class="title"><h1>النشاط</h1><p>تابع خطواتك وحركتك اليومية.</p></div>
+  <div class="circle-card"><div class="circle"><b id="bigSteps">6,240</b><span>خطوة</span></div><button class="primary small" onclick="addSteps()">+ إضافة 500 خطوة</button></div>
+  <div class="card"><h2>النشاط الأسبوعي</h2><div class="bars" id="bars"></div></div>
+</section>
+
+<section class="page" id="progress">
+  <div class="title"><h1>تقدمي</h1><p>كل يوم تقترب أكثر من هدفك.</p></div>
+  <div class="stats"><div class="stat"><b id="days">10</b><small>🔥 أيام التزام</small></div><div class="stat"><b>2.4</b><small>⚖️ كغ هذا الشهر</small></div></div>
+  <div class="card"><h2>إنجازاتك</h2><div class="achievement">🏆 <div><b>بداية قوية</b><small>أكملت أول 3 أيام</small></div></div><div class="achievement">💧 <div><b>محب الماء</b><small>استمر في تحقيق هدف الماء</small></div></div><div class="achievement">🚶 <div><b>نشاط مستمر</b><small>تجاوز 6,000 خطوة</small></div></div></div>
+  <button class="danger" onclick="resetData()">إعادة بيانات اليوم</button>
+</section>
+
+<section class="page" id="ai">
+  <div class="title"><h1>مدرب AI 🤖</h1><p>مساعدك داخل تطبيق الطيبات.</p></div>
+  <div class="chat" id="chat"><div class="bubble bot">مرحبًا! اختر سؤالًا أو اكتب سؤالك.</div></div>
+  <div class="quick"><button onclick="ask('ما الوجبة المناسبة؟')">🍽️ وجبة مناسبة</button><button onclick="ask('كيف أشرب ماء أكثر؟')">💧 الماء</button><button onclick="ask('نصيحة اليوم')">💡 نصيحة</button></div>
+  <div class="input"><input id="q" placeholder="اكتب سؤالك..."><button onclick="send()">إرسال</button></div>
+</section>
+
+<section class="page" id="more">
+ <div class="title"><h1>المزيد</h1><p>خيارات التطبيق.</p></div>
+ <div class="option" onclick="show('home')">🏠 <div><b>الرئيسية</b><small>العودة للوحة الرئيسية</small></div><span>‹</span></div>
+ <div class="option" onclick="show('meals')">🍽️ <div><b>إدارة الوجبات</b><small>تسجيل ومتابعة الوجبات</small></div><span>‹</span></div>
+ <div class="option" onclick="show('activity')">🚶 <div><b>النشاط</b><small>الخطوات والحركة</small></div><span>‹</span></div>
+ <div class="option" onclick="show('progress')">📈 <div><b>التقدم</b><small>الإنجازات والإحصائيات</small></div><span>‹</span></div>
+ <div class="option" onclick="show('ai')">🤖 <div><b>مدرب AI</b><small>اسأل المساعد الذكي</small></div><span>‹</span></div>
+</section>
+</main>
+
+<nav>
+ <button data-page="home" onclick="show('home')">⌂<small>الرئيسية</small></button>
+ <button data-page="meals" onclick="show('meals')">🍽️<small>الوجبات</small></button>
+ <button data-page="activity" onclick="show('activity')">🚶<small>النشاط</small></button>
+ <button data-page="progress" onclick="show('progress')">📈<small>التقدم</small></button>
+ <button data-page="more" onclick="show('more')">☰<small>المزيد</small></button>
+</nav>
+
+<script src="assets/app.js"></script>
+</body></html>
